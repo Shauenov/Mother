@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Аяулы Анашыма 💕</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html,body{overflow-x:hidden;font-family:'Montserrat',sans-serif}
+#scene{position:fixed;inset:0;z-index:0;overflow:hidden}
+#sky{position:absolute;inset:0}
+#stars-wrap{position:absolute;inset:0;opacity:0}
+.star{position:absolute;background:#fff;border-radius:50%;animation:twinkle linear infinite}
+@keyframes twinkle{0%,100%{opacity:.2}50%{opacity:1}}
+#sun{position:absolute;left:50%;transform:translateX(-50%);width:130px;height:130px;border-radius:50%;z-index:2}
+#moon{position:absolute;left:50%;transform:translateX(-50%);width:220px;height:220px;border-radius:50%;opacity:0;z-index:2;
+  background:radial-gradient(circle at 38% 32%,#e0f7fa,#b2ebf2 28%,#80deea 55%,#26c6da 80%,#0097a7);
+  box-shadow:0 0 80px 40px rgba(0,229,255,.55),0 0 160px 80px rgba(0,150,255,.25),inset 0 0 40px rgba(0,200,255,.2)}
+#moon::before{content:'';position:absolute;border-radius:50%;width:40px;height:40px;background:rgba(0,0,0,.12);top:22%;left:18%}
+#moon::after{content:'';position:absolute;border-radius:50%;width:28px;height:28px;background:rgba(0,0,0,.1);top:50%;left:55%}
+.aurora{position:absolute;width:200%;height:300px;opacity:0;pointer-events:none;top:10%;left:-50%;
+  border-radius:50%;animation:auramove 8s ease-in-out infinite alternate}
+@keyframes auramove{0%{transform:skewX(-8deg) scaleX(.9)}100%{transform:skewX(8deg) scaleX(1.1)}}
+#a1{background:linear-gradient(180deg,transparent,rgba(255,100,200,.25),transparent);animation-delay:0s}
+#a2{background:linear-gradient(180deg,transparent,rgba(150,50,255,.2),transparent);top:20%;animation-delay:-3s}
+.cloud{position:absolute;border-radius:60px;filter:blur(8px);background:rgba(255,255,255,.7)}
+#c1{width:260px;height:75px;top:13%;animation:cf 55s linear infinite}
+#c2{width:170px;height:52px;top:28%;animation:cf 40s linear infinite 20s}
+@keyframes cf{from{left:-300px}to{left:110%}}
+#night-svg{position:absolute;inset:0;width:100%;height:100%;opacity:0;z-index:3;pointer-events:none}
+#day-svg{position:absolute;bottom:0;left:0;width:100%;height:38%;z-index:2}
+.shoot{position:absolute;width:140px;height:2px;background:linear-gradient(90deg,transparent,#fff);
+  border-radius:2px;opacity:0;animation:shoot linear infinite}
+@keyframes shoot{0%{opacity:0;transform:translate(0,0) rotate(-35deg)}20%{opacity:1}100%{opacity:0;transform:translate(600px,400px) rotate(-35deg)}}
+#petals-wrap{position:absolute;inset:0;pointer-events:none;z-index:4}
+.petal{position:absolute;top:-30px;opacity:0;animation:fall linear infinite}
+@keyframes fall{0%{transform:translateY(0) rotate(0);opacity:0}8%{opacity:.85}90%{opacity:.4}100%{transform:translateY(110vh) rotate(720deg);opacity:0}}
+.particle{position:absolute;border-radius:50%;animation:pfloat ease-in-out infinite}
+@keyframes pfloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-30px) scale(1.2)}}
+#content{position:relative;z-index:10}
+.sec{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px 20px}
+.card{max-width:600px;width:100%;border-radius:28px;padding:clamp(30px,6vw,56px) clamp(22px,5vw,48px);
+  text-align:center;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  opacity:0;transform:translateY(44px);transition:opacity .9s,transform .9s}
+.card.vis{opacity:1;transform:translateY(0)}
+.card img{width:165px;height:165px;object-fit:cover;border-radius:50%;margin-bottom:22px;
+  border:4px solid rgba(255,255,255,.55);box-shadow:0 10px 30px rgba(0,0,0,.18);animation:fi 5s ease-in-out infinite}
+@keyframes fi{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
+.card h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,5vw,3.2rem);font-style:italic;
+  font-weight:600;margin-bottom:18px;line-height:1.15}
+.card p{font-size:clamp(.93rem,2vw,1.13rem);line-height:1.88}
+.love{margin-top:22px;font-style:italic;font-weight:600;color:#80deea;font-size:1.2rem}
+.c-dawn{background:rgba(255,255,255,.42);border:1px solid rgba(255,200,180,.6);color:#4a1a38;
+  box-shadow:0 0 0 1px rgba(255,150,100,.2),0 20px 60px rgba(255,120,80,.2)}
+.c-day{background:rgba(255,255,255,.52);border:1px solid rgba(150,220,255,.6);color:#0d2d50;
+  box-shadow:0 0 0 1px rgba(79,172,254,.2),0 20px 60px rgba(79,172,254,.2)}
+.c-sunset{background:rgba(30,5,60,.45);border:1px solid rgba(255,100,200,.3);color:#fff;
+  box-shadow:0 0 0 1px rgba(200,50,255,.2),0 20px 60px rgba(150,30,100,.3)}
+.c-night{background:rgba(2,8,30,.62);border:1px solid rgba(0,229,255,.25);color:#e0f7fa;
+  box-shadow:0 0 0 1px rgba(0,229,255,.15),0 20px 60px rgba(0,100,200,.4),inset 0 0 30px rgba(0,229,255,.05)}
+.c-night h2{text-shadow:0 0 20px rgba(0,229,255,.5)}
+#badge{position:fixed;top:20px;right:22px;z-index:200;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(255,255,255,.92);text-shadow:0 2px 8px rgba(0,0,0,.5);background:rgba(0,0,0,.25);
+  backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.2);border-radius:50px;padding:8px 18px}
+#hint{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);z-index:200;text-align:center;
+  font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.9);
+  text-shadow:0 2px 6px rgba(0,0,0,.5);animation:hb 2s ease-in-out infinite;transition:opacity .4s}
+@keyframes hb{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,9px)}}
+</style>
+</head>
+<body>
+<div id="scene">
+  <div id="sky"></div>
+  <div id="stars-wrap"></div>
+  <div id="a1" class="aurora"></div>
+  <div id="a2" class="aurora"></div>
+  <div id="moon"></div>
+  <div id="sun"></div>
+  <div id="c1" class="cloud"></div>
+  <div id="c2" class="cloud"></div>
+
+  <!-- Day horizon SVG -->
+  <svg id="day-svg" viewBox="0 0 1440 380" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path id="mtn"  d="M0,240 L100,160 L220,195 L360,120 L500,175 L620,100 L720,145 L820,110 L960,160 L1080,130 L1220,175 L1340,140 L1440,180 L1440,380 L0,380Z"/>
+    <path id="hill" d="M0,310 Q220,255 440,295 Q660,335 880,275 Q1080,215 1280,285 Q1400,340 1440,305 L1440,380 L0,380Z"/>
+    <path id="gnd"  d="M0,352 Q360,336 720,354 Q1080,372 1440,350 L1440,380 L0,380Z"/>
+  </svg>
+
+  <!-- Night SVG scene -->
+  <svg id="night-svg" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="12" result="b"/>
+        <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+      <filter id="mglow" x="-60%" y="-60%" width="220%" height="220%">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="22" result="b"/>
+        <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>
+    <!-- Ground -->
+    <rect x="0" y="530" width="1440" height="70" fill="#020a18"/>
+    <!-- Stone path -->
+    <path d="M600,600 L720,460 L840,600Z" fill="#03111f" opacity=".9"/>
+    <line x1="720" y1="460" x2="660" y2="600" stroke="#0a2a40" stroke-width="1.5"/>
+    <line x1="720" y1="460" x2="780" y2="600" stroke="#0a2a40" stroke-width="1.5"/>
+    <!-- Lanterns left -->
+    <g filter="url(#glow)">
+      <rect x="600" y="495" width="5" height="95" fill="#031222"/>
+      <rect x="592" y="481" width="21" height="16" rx="3" fill="#020d1a"/>
+      <ellipse cx="602" cy="489" rx="9" ry="7" fill="#00e5ff" opacity=".92"/>
+      <ellipse cx="602" cy="489" rx="18" ry="14" fill="#00e5ff" opacity=".12"/>
+    </g>
+    <g filter="url(#glow)">
+      <rect x="648" y="507" width="4" height="73" fill="#031222"/>
+      <rect x="641" y="496" width="18" height="13" rx="2" fill="#020d1a"/>
+      <ellipse cx="649" cy="503" rx="7" ry="5.5" fill="#00e5ff" opacity=".9"/>
+      <ellipse cx="649" cy="503" rx="14" ry="10" fill="#00e5ff" opacity=".12"/>
+    </g>
+    <g filter="url(#glow)">
+      <rect x="684" y="515" width="3" height="55" fill="#031222"/>
+      <rect x="678" y="507" width="15" height="10" rx="2" fill="#020d1a"/>
+      <ellipse cx="685" cy="512" rx="5" ry="4" fill="#00e5ff" opacity=".88"/>
+    </g>
+    <!-- Lanterns right (mirrored) -->
+    <g filter="url(#glow)">
+      <rect x="835" y="495" width="5" height="95" fill="#031222"/>
+      <rect x="827" y="481" width="21" height="16" rx="3" fill="#020d1a"/>
+      <ellipse cx="838" cy="489" rx="9" ry="7" fill="#00e5ff" opacity=".92"/>
+      <ellipse cx="838" cy="489" rx="18" ry="14" fill="#00e5ff" opacity=".12"/>
+    </g>
+    <g filter="url(#glow)">
+      <rect x="788" y="507" width="4" height="73" fill="#031222"/>
+      <rect x="781" y="496" width="18" height="13" rx="2" fill="#020d1a"/>
+      <ellipse cx="791" cy="503" rx="7" ry="5.5" fill="#00e5ff" opacity=".9"/>
+      <ellipse cx="791" cy="503" rx="14" ry="10" fill="#00e5ff" opacity=".12"/>
+    </g>
+    <g filter="url(#glow)">
+      <rect x="753" y="515" width="3" height="55" fill="#031222"/>
+      <rect x="747" y="507" width="15" height="10" rx="2" fill="#020d1a"/>
+      <ellipse cx="754" cy="512" rx="5" ry="4" fill="#00e5ff" opacity=".88"/>
+    </g>
+    <!-- Left Cherry Tree -->
+    <g filter="url(#mglow)">
+      <path d="M195,600 L195,395 L162,318 M195,430 L232,352 M195,375 L148,295" stroke="#011020" stroke-width="15" fill="none" stroke-linecap="round"/>
+      <circle cx="108" cy="285" r="62" fill="#005f8a" opacity=".72"/>
+      <circle cx="178" cy="244" r="74" fill="#0077b6" opacity=".78"/>
+      <circle cx="255" cy="275" r="60" fill="#0096c7" opacity=".72"/>
+      <circle cx="88" cy="228" r="50" fill="#005f8a" opacity=".68"/>
+      <circle cx="158" cy="195" r="65" fill="#48cae4" opacity=".62"/>
+      <circle cx="225" cy="215" r="52" fill="#0096c7" opacity=".67"/>
+      <circle cx="285" cy="248" r="46" fill="#0077b6" opacity=".62"/>
+      <circle cx="128" cy="158" r="42" fill="#48cae4" opacity=".57"/>
+      <circle cx="192" cy="138" r="55" fill="#90e0ef" opacity=".5"/>
+      <circle cx="268" cy="185" r="38" fill="#48cae4" opacity=".5"/>
+    </g>
+    <!-- Right Cherry Tree -->
+    <g filter="url(#mglow)">
+      <path d="M1245,600 L1245,395 L1278,318 M1245,430 L1208,352 M1245,375 L1292,295" stroke="#011020" stroke-width="15" fill="none" stroke-linecap="round"/>
+      <circle cx="1332" cy="285" r="62" fill="#005f8a" opacity=".72"/>
+      <circle cx="1262" cy="244" r="74" fill="#0077b6" opacity=".78"/>
+      <circle cx="1185" cy="275" r="60" fill="#0096c7" opacity=".72"/>
+      <circle cx="1352" cy="228" r="50" fill="#005f8a" opacity=".68"/>
+      <circle cx="1282" cy="195" r="65" fill="#48cae4" opacity=".62"/>
+      <circle cx="1215" cy="215" r="52" fill="#0096c7" opacity=".67"/>
+      <circle cx="1155" cy="248" r="46" fill="#0077b6" opacity=".62"/>
+      <circle cx="1312" cy="158" r="42" fill="#48cae4" opacity=".57"/>
+      <circle cx="1248" cy="138" r="55" fill="#90e0ef" opacity=".5"/>
+      <circle cx="1172" cy="185" r="38" fill="#48cae4" opacity=".5"/>
+    </g>
+    <!-- Dark night clouds -->
+    <ellipse cx="300" cy="110" rx="170" ry="52" fill="#041930" opacity=".75"/>
+    <ellipse cx="245" cy="92"  rx="110" ry="36" fill="#062545" opacity=".8"/>
+    <ellipse cx="1145" cy="120" rx="150" ry="48" fill="#041930" opacity=".75"/>
+    <ellipse cx="1210" cy="102" rx="100" ry="33" fill="#062545" opacity=".8"/>
+  </svg>
+
+  <div id="petals-wrap"></div>
+</div>
+
+<div id="badge">🌅 Таң атуы</div>
+<div id="hint">жоғарыдан төмен айналдырыңыз<svg style="display:block;margin:6px auto 0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg></div>
+
+<div id="content">
+  <section class="sec"><div class="card c-dawn">
+    <img src="WhatsApp Image 2026-07-04 at 00.16.12.jpeg" alt="Гүлдер">
+    <h2>Аяулы Анашым...</h2>
+    <p>Сіздің күлкіңіз – менің өмірімнің ең жарық таңы. Әрбір атқан таң маған сіздің шексіз қамқорлығыңызды еске салады.</p>
+  </div></section>
+  <section class="sec"><div class="card c-day">
+    <h2>Жүрегіңіздің жылуы</h2>
+    <p>Күн нұрындай жарқыраған махаббатыңыз маған күш береді. Менің әрбір жетістігім – сіздің сеніміңіздің жемісі.</p>
+  </div></section>
+  <section class="sec"><div class="card c-sunset">
+    <h2>Менің тыныштығым</h2>
+    <p>Қандай қиындық болса да, сіздің құшағыңызда бәрі ұмытылады. Сіздің сөздеріңіз – жанымды тыныштандыратын ең тәтті әуен.</p>
+  </div></section>
+  <section class="sec"><div class="card c-night">
+    <img src="WhatsApp Image 2026-07-04 at 00.06.17.jpeg" alt="Жүрек">
+    <h2>Шексіз махаббат</h2>
+    <p>Ең қараңғы түнде де, сіздің дұғаңыз маған жол көрсететін жарық жұлдыз. Сіз маған өмір сыйладыңыз – мен сізге бар жақсылықты тілеймін.</p>
+    <p class="love">Мен сізді шексіз жақсы көремін! 💕</p>
+  </div></section>
+</div>
+
+<script>
+const lerp=(a,b,t)=>a+(b-a)*t;
+function lc(c1,c2,t){
+  const p=s=>parseInt(s,16);
+  const r1=p(c1.slice(1,3)),g1=p(c1.slice(3,5)),b1=p(c1.slice(5,7));
+  const r2=p(c2.slice(1,3)),g2=p(c2.slice(3,5)),b2=p(c2.slice(5,7));
+  const h=v=>Math.round(v).toString(16).padStart(2,'0');
+  return `#${h(lerp(r1,r2,t))}${h(lerp(g1,g2,t))}${h(lerp(b1,b2,t))}`;
+}
+const P=[
+  {label:'🌅 Таң атуы',  t:['#b44a7a','#ff7c4d','#ffe0a0'], sy:10, so:1, sc:'#ff8c00',sg:'rgba(255,140,0,.5)',  mo:0, my:-20, ao:.5, co:.75, mtn:'#c0a0b0',hill:'#d4b5a0',gnd:'#c8a090'},
+  {label:'☀️ Күндіз',     t:['#0d47a1','#42a5f5','#b3e5fc'], sy:62, so:1, sc:'#fffde7',sg:'rgba(255,255,200,.6)', mo:0, my:-20, ao:0,  co:.65, mtn:'#7986cb',hill:'#81c784',gnd:'#66bb6a'},
+  {label:'🌇 Кешкі шапақ',t:['#1a006a','#c2185b','#ff8a65'], sy:10, so:1, sc:'#ff5722',sg:'rgba(255,100,50,.55)',mo:.2, my:8,   ao:.7, co:.3,  mtn:'#6a2d7a',hill:'#9c4c6a',gnd:'#7b3a5e'},
+  {label:'🌙 Түн',         t:['#020111','#0d1b4b','#020a18'], sy:-20,so:0, sc:'transparent',sg:'rgba(0,0,0,0)', mo:1, my:30,  ao:0,  co:.04, mtn:'#15103a',hill:'#221858',gnd:'#0d0820'},
+];
+
+// Stars
+const sw=document.getElementById('stars-wrap');
+for(let i=0;i<100;i++){
+  const s=document.createElement('div');s.className='star';
+  const sz=.8+Math.random()*2.2;
+  s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*80}%;width:${sz}px;height:${sz}px;animation-duration:${2+Math.random()*4}s;animation-delay:${-Math.random()*4}s`;
+  sw.appendChild(s);
+}
+
+// Shooting stars
+for(let i=0;i<4;i++){
+  const s=document.createElement('div');s.className='shoot';
+  s.style.cssText=`top:${5+Math.random()*40}%;left:${Math.random()*50}%;animation-duration:${6+Math.random()*8}s;animation-delay:${-Math.random()*10}s`;
+  document.getElementById('scene').appendChild(s);
+  s.id='sh'+i;
+}
+
+// Petals
+const pw=document.getElementById('petals-wrap');
+const pc=['#f9a8c0','#80deea','#e8b4f0','#ffffff','#b2ebf2'];
+for(let i=0;i<30;i++){
+  const p=document.createElement('div');p.className='petal';
+  const sz=8+Math.random()*14;
+  p.style.cssText=`left:${Math.random()*100}%;width:${sz}px;height:${sz*1.4}px;background:${pc[i%pc.length]};animation-duration:${8+Math.random()*13}s;animation-delay:${-Math.random()*16}s;border-radius:60% 40% 60% 40%/60% 50% 50% 40%`;
+  pw.appendChild(p);
+}
+
+const sky=document.getElementById('sky');
+const sunEl=document.getElementById('sun');
+const moonEl=document.getElementById('moon');
+const starsEl=document.getElementById('stars-wrap');
+const nightSvg=document.getElementById('night-svg');
+const daySvg=document.getElementById('day-svg');
+const badge=document.getElementById('badge');
+const hint=document.getElementById('hint');
+const a1=document.getElementById('a1');
+const a2=document.getElementById('a2');
+
+function update(){
+  const prog=Math.min(1,window.scrollY/Math.max(1,document.body.scrollHeight-window.innerHeight));
+  const seg=prog*3,idx=Math.min(2,Math.floor(seg)),t=seg-idx;
+  const A=P[idx],B=P[Math.min(idx+1,3)];
+  const [s0,s1,s2]=[lc(A.t[0],B.t[0],t),lc(A.t[1],B.t[1],t),lc(A.t[2],B.t[2],t)];
+  sky.style.background=`linear-gradient(180deg,${s0} 0%,${s1} 50%,${s2} 100%)`;
+
+  const sy=lerp(A.sy,B.sy,t);
+  sunEl.style.bottom=sy+'%';
+  sunEl.style.opacity=String(lerp(A.so,B.so,t));
+  sunEl.style.background=sy<-5?'transparent':`radial-gradient(circle,#fffde7,${A.sc} 65%)`;
+  sunEl.style.boxShadow=sy<-5?'none':`0 0 60px 30px ${A.sg},0 0 110px 55px ${A.sg.replace(/[\d.]+\)$/,'0.15)')}`;
+
+  moonEl.style.opacity=String(lerp(A.mo,B.mo,t));
+  moonEl.style.bottom=lerp(A.my,B.my,t)+'%';
+
+  starsEl.style.opacity=String(Math.max(0,(prog-.55)*2.5));
+  nightSvg.style.opacity=String(Math.max(0,(prog-.6)*2.8));
+  daySvg.style.opacity=String(Math.max(0,1-(prog-.65)*3.5));
+
+  document.querySelectorAll('.cloud').forEach(c=>c.style.opacity=String(lerp(A.co,B.co,t)));
+  a1.style.opacity=String(lerp(A.ao,B.ao,t)*.6);
+  a2.style.opacity=String(lerp(A.ao,B.ao,t)*.4);
+
+  // Shooting stars only at night
+  const shOp=Math.max(0,(prog-.7)*3);
+  for(let i=0;i<4;i++){const el=document.getElementById('sh'+i);if(el)el.style.opacity=String(shOp);}
+
+  document.getElementById('mtn').setAttribute('fill',lc(A.mtn,B.mtn,t));
+  document.getElementById('hill').setAttribute('fill',lc(A.hill,B.hill,t));
+  document.getElementById('gnd').setAttribute('fill',lc(A.gnd,B.gnd,t));
+
+  badge.textContent=prog<.17?P[0].label:prog<.5?P[1].label:prog<.83?P[2].label:P[3].label;
+  hint.style.opacity=prog<.04?'1':'0';
+}
+
+window.addEventListener('scroll',update,{passive:true});
+update();
+
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('vis')}),{threshold:.28});
+document.querySelectorAll('.card').forEach(c=>io.observe(c));
+</script>
+</body>
+</html>
